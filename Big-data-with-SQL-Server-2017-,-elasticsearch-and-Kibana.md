@@ -1,0 +1,30 @@
+
+From SQL Server 2016, Microsoft introduced data science with SQL Server by integrating R language and R scripts into the SQL Server. This feature was named R services. With the release of SQL Server 2017, that service was renamed **Machine learning services (MLS)** allowing to run python or R scripts directly against data in SQL Server. Both languages can be used to transform and analyze data within SQL Server context.
+
+I this first article, I will explain how Machine learning services can be used to extract data from SQL Server with python, then build JSON object and load to elasticsearch. In the second article, the data loaded can will be used to build dashboards and KPI to extract insights from data. 
+To complete this article, you will need:
+* An instance of SQL Server 2017 with Python Machine Learning installed
+* A recent version of SQL Server Management Studio
+* A working instance of elasticsearch
+* A working instance of Kibana (This is just for the second part of the article)
+
+## Download and Install the prerequisites
+
+As this article is not a tutorial for SQL Server or elasticsearch installation, I will just reference some great articles I found useful to accomplish those task.
+* SQL Server 2017 installation [here]( https://www.sqlshack.com/step-by-step-installation-of-sql-server-2017/). Just make sure to install **Machine learning Server**. 
+* SQL Server Management Studio is usually installed with SQL Server, but if you want to install separately you can download [here](https://docs.microsoft.com/en-us/sql/ssms/sql-server-management-studio-ssms?view=sql-server-2017&OCID=AID739534_SEM_rVbtG7cB&MarinID=srVbtG7cB_340829462784_%2Bmanagement%20%2Bstudio_b_c__68566309356_kwd-328473332588_&viewFallbackFrom=sql-server-2017%3F)
+* To install elasticsearch, follow the instructions [here](https://www.elastic.co/guide/en/elasticsearch/reference/current/getting-started-install.html)
+* To install Kibana, follow the instructions [here](https://www.elastic.co/guide/en/kibana/current/install.html)
+* We will be extracting data from the Microsoft Sample database AdventureWorks2017, that can be downloaded and restore to SQL Server from [here](https://docs.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-2017)
+
+## Why ElasticSearch and Kibana?
+Elastic search is a real-time distributed search and analytics, that is horizontally scalable. Schemaless and document-oriented, it does not impose any structure of data. All documents are stored in JSON format. Here are some key advantages of Elasticsearch.
+* Schemaless, document-oriented
+* Searching
+* Analytics
+* Rich client library support and the REST API
+* Easy to operate and easy to scale
+* Near real time
+* Lightning fast
+* Fault tolerant
+
