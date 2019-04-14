@@ -11,7 +11,7 @@ To complete this article, you will need:
 ## Download and Install the prerequisites
 
 As this article is not a tutorial for SQL Server or elasticsearch installation, I will just reference some great articles I found useful to accomplish those task.
-* SQL Server 2017 installation [here]( https://www.sqlshack.com/step-by-step-installation-of-sql-server-2017/). Just make sure to install **Machine learning Server**. 
+* SQL Server 2017 installation [here]( https://www.sqlshack.com/step-by-step-installation-of-sql-server-2017/). Just make sure to install **Machine learning Server**. ![sql installation](https://github.com/tmbothe7/Big-data-with-Sql-Server-2017-and-kibana/blob/master/installation.JPG)
 * SQL Server Management Studio is usually installed with SQL Server, but if you want to install separately you can download [here](https://docs.microsoft.com/en-us/sql/ssms/sql-server-management-studio-ssms?view=sql-server-2017&OCID=AID739534_SEM_rVbtG7cB&MarinID=srVbtG7cB_340829462784_%2Bmanagement%20%2Bstudio_b_c__68566309356_kwd-328473332588_&viewFallbackFrom=sql-server-2017%3F)
 * To install elasticsearch, follow the instructions [here](https://www.elastic.co/guide/en/elasticsearch/reference/current/getting-started-install.html)
 * To install Kibana, follow the instructions [here](https://www.elastic.co/guide/en/kibana/current/install.html)
@@ -40,26 +40,28 @@ After installing the SQL Server 2017 from the steps above, we should enable runn
 <p>GO </p>
 
 Then we can make sure our installation is successful. Still, in SQL Server Management Studio, run the script below:
-
-<p>EXEC sp_execute_external_script @language = N'Python',</p>
-<p>@script = N'import sys </p>
-<p>print(sys.version)' </p>   
+![](https://github.com/tmbothe7/Big-data-with-Sql-Server-2017-and-kibana/blob/master/PythonVersion.JPG)   
 In my environment, this displays:
 `3.5.2 |Continuum Analytics, Inc.| (default, Jul  5 2016, 11:41:13) [MSC v.1900 64 bit (AMD64)]`
 this means python version 3.5.2 is installed in my environment.
 ## Extracting Data from SQL Server and Load into Elasticsearch
 
 ### SQL Query
-We will be using this simple SQL query to extract data from the AdventureWorks database. We will not be going through the detail of the query and the choice of attributes as we will go over in the second article while showing the insights deriving from the data.
+We will be using this simple SQL query to extract data from the AdventureWorks database. We will not be going through the detail of the query and the choice of attributes as we will go over in the second article while showing the insights deriving from the data. 
+![](https://github.com/tmbothe7/Big-data-with-Sql-Server-2017-and-kibana/blob/master/Sqluery.JPG)
 
-<p>SELECT cast(s.LineTotal as float) LineTotal, cast(h.OrderDate as char(12)) OrderDate ,p.ProductID,p.Name </p><p>ProductName,h.Status,Month(OrderDate) OrderMonth,Format(orderdate,''MMM'') OrderMonths ,Year(OrderDate) OrderYear,</p>
-<p>	  s.OrderQty,cast(s.UnitPrice as float)UnitPrice,cast(s.UnitPriceDiscount as float)UnitPriceDiscount,ps.Name </p><p>ProductSubCategoryName,pc.Name ProductCategoryName, </p>
-<p>	  CONCAT (sp.FirstName,'' ,'', sp.LastName) SalesPersonName </p>
-<p>	from Sales.SalesOrderDetail s  </p>
-<p>	Inner join Sales.SalesOrderHeader h on s.SalesOrderID=h.SalesOrderID </p>
-<p>	Left join Production.Product p on p.ProductID = s.ProductID </p>
-<p>	left join Production.ProductSubcategory ps on p.ProductSubcategoryID=ps.ProductSubcategoryID</p>
-<p>	left join Production.ProductCategory pc on pc.ProductCategoryID=ps.ProductCategoryID</p>
-<p>	left join Person.Person sp on sp.BusinessEntityID = h.SalesPersonID </p>
+The full stored procedure **(sqlElasticSearchLoad.sql)** to load the data can be downloaded [here](https://github.com/tmbothe7/Big-data-with-Sql-Server-2017-and-kibana). But we will step through the code to explain some design choices.
 
 ### Python Code
+First of all, for the python code to work, we have to install the **Elasticsearch** library in the SQL Server installation folder. In my environment, it is **C:\Program Files\Microsoft SQL Server\MSSQL14.MSSQLSERVER\PYTHON_SERVICES\Scripts**. 
+* Open a windows command prompt in administrator mode and type `pip elasticsearch install`.
+![](https://github.com/tmbothe7/Big-data-with-Sql-Server-2017-and-kibana/blob/master/elasticPrompt.JPG).
+You will get an appropriate message when the installation is done. In my case, it was already installed. 
+
+![](https://github.com/tmbothe7/Big-data-with-Sql-Server-2017-and-kibana/blob/master/pythonScript.JPG)
+Above is the python script that will load our data into Elasticsearch
+* From line 13 through 17 we import different library used
+* on line 19, we instantiate the elasticsearch cluster running on our local machine on port 9200. Change the server name accordingly.
+* Line 21 defines the input data frame which is our SQL Query define above. 
+* In line 22, I have noticed that there is not a friendly way to convert dates from SQL Server to python, therefore, I include the lambda expression to convert the date in python that elasticsearch will recognize. 
+* In line 26, the filterKeys function defines a dictionary that associate to each attribute in the document its value.
