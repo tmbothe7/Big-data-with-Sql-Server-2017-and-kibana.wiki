@@ -67,3 +67,6 @@ Above is the python script that will load our data into Elasticsearch
 * In line 26, the filterKeys function defines a dictionary that associate to each attribute in the document its value.
 * Here we are not batching results coming from SQL Server since the data return can be very huge and fill the memory, we define a generator that will generate documents sequentially to avoid memory corruption.
 * In line 38, we bulk insert our documents to elasticsearch in a chunk=1000.
+
+![](https://github.com/tmbothe7/Big-data-with-Sql-Server-2017-and-kibana/blob/master/runquery.JPG)
+This last statement just combines the Query and the python script and submit to the Machine Learning engine.
