@@ -65,3 +65,5 @@ Above is the python script that will load our data into Elasticsearch
 * Line 21 defines the input data frame which is our SQL Query define above. 
 * In line 22, I have noticed that there is not a friendly way to convert dates from SQL Server to python, therefore, I include the lambda expression to convert the date in python that elasticsearch will recognize. 
 * In line 26, the filterKeys function defines a dictionary that associate to each attribute in the document its value.
+* Here we are not batching results coming from SQL Server since the data return can be very huge and fill the memory, we define a generator that will generate documents sequentially to avoid memory corruption.
+* In line 38, we bulk insert our documents to elasticsearch in a chunk=1000.
