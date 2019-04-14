@@ -18,13 +18,14 @@ As this article is not a tutorial for SQL Server or elasticsearch installation, 
 * We will be extracting data from the Microsoft Sample database AdventureWorks2017, that can be downloaded and restore to SQL Server from [here](https://docs.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-2017)
 
 ## Why ElasticSearch and Kibana?
+### ElasticSearch 
 Elastic search is a real-time distributed search and analytics, that is horizontally scalable. Schemaless and document-oriented, it does not impose any structure of data. All documents are stored in JSON format. Here are some key advantages of Elasticsearch.
 * Schemaless, document-oriented
-* Searching
-* Analytics
-* Rich client library support and the REST API
-* Easy to operate and easy to scale
-* Near real time
-* Lightning fast
-* Fault tolerant
-
+* **Searching**: Elasticsearch is great at searching, specially full-text search.
+* **Analytics**: Elasticsearch supports a wide variety of aggregations for analytics. 
+* **Rich client library support and the REST API**: Elasticsearch can be accessed from many languages such as client libraries available for Java, C#, Python, JavaScript, PHP, Perl, Ruby, and many more. This means it should be easy to integrate into many applications to fulfill your search and analytics needs.
+* **Easy to operate and easy to scale**: Elasticsearch can run to a single node and can easily be scaled out to many nodes. It can run on tens or hundreds of commodity nodes instead of one extremely expensive server. Adding a node to an existing Elasticsearch cluster is as easy as starting up a new node in the same network, with virtually no extra configuration.
+* **Near real-time**: Elasticsearch can index thousands of documents per second and make them immediately for search.
+* **Fault tolerant**: On a many nodes cluster, Elasticsearch keeps running when a node fails by replicating all data to available nodes.
+### Kibana
+Kibana is an open source software, a good tool for creating different visualizations, charts, maps, histograms. By integrations different visualizations together, we can create very powerful dashboards. It is very easy to access and query Ekasticsearch data from Kibana.  
