@@ -69,4 +69,5 @@ Above is the python script that will load our data into Elasticsearch
 * In line 38, we bulk insert our documents to elasticsearch in a chunk=1000.
 
 ![](https://github.com/tmbothe7/Big-data-with-Sql-Server-2017-and-kibana/blob/master/runquery.JPG)
+
 This last statement just combines the Query and the python script and submit to the Machine Learning engine.
