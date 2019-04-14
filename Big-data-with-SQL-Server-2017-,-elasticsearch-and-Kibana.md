@@ -44,3 +44,22 @@ Then we can make sure our installation is successful. Still, in SQL Server Manag
 <p>EXEC sp_execute_external_script @language = N'Python',</p>
 <p>@script = N'import sys </p>
 <p>print(sys.version)' </p>   
+In my environment, this displays:
+`3.5.2 |Continuum Analytics, Inc.| (default, Jul  5 2016, 11:41:13) [MSC v.1900 64 bit (AMD64)]`
+this means python version 3.5.2 is installed in my environment.
+## Extracting Data from SQL Server and Load into Elasticsearch
+
+### SQL Query
+We will be using this simple SQL query to extract data from the AdventureWorks database. We will not be going through the detail of the query and the choice of attributes as we will go over in the second article while showing the insights deriving from the data.
+
+<p>SELECT cast(s.LineTotal as float) LineTotal, cast(h.OrderDate as char(12)) OrderDate ,p.ProductID,p.Name </p><p>ProductName,h.Status,Month(OrderDate) OrderMonth,Format(orderdate,''MMM'') OrderMonths ,Year(OrderDate) OrderYear,</p>
+<p>	  s.OrderQty,cast(s.UnitPrice as float)UnitPrice,cast(s.UnitPriceDiscount as float)UnitPriceDiscount,ps.Name </p><p>ProductSubCategoryName,pc.Name ProductCategoryName, </p>
+<p>	  CONCAT (sp.FirstName,'' ,'', sp.LastName) SalesPersonName </p>
+<p>	from Sales.SalesOrderDetail s  </p>
+<p>	Inner join Sales.SalesOrderHeader h on s.SalesOrderID=h.SalesOrderID </p>
+<p>	Left join Production.Product p on p.ProductID = s.ProductID </p>
+<p>	left join Production.ProductSubcategory ps on p.ProductSubcategoryID=ps.ProductSubcategoryID</p>
+<p>	left join Production.ProductCategory pc on pc.ProductCategoryID=ps.ProductCategoryID</p>
+<p>	left join Person.Person sp on sp.BusinessEntityID = h.SalesPersonID </p>
+
+### Python Code
