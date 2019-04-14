@@ -29,3 +29,18 @@ Elastic search is a real-time distributed search and analytics, that is horizont
 * **Fault tolerant**: On a many nodes cluster, Elasticsearch keeps running when a node fails by replicating all data to available nodes.
 ### Kibana
 Kibana is an open source software, a good tool for creating different visualizations, charts, maps, histograms. By integrations different visualizations together, we can create very powerful dashboards. It is very easy to access and query Ekasticsearch data from Kibana.  
+
+## Enable Machine Learning Services in SQL Server 
+After installing the SQL Server 2017 from the steps above, we should enable running R and Python scripts as it is disabled by default.
+* Start SQL Server Management Studio and connect to the SQL Server 2017 instance
+* Run the script below to change the configuration.
+<p>sp_configure 'external scripts enabled',1</p>
+<p>GO </p>
+<p>RECONFIGURE </p>
+<p>GO </p>
+
+Then we can make sure our installation is successful. Still, in SQL Server Management Studio, run the script below:
+
+<p>EXEC sp_execute_external_script @language = N'Python',</p>
+<p>@script = N'import sys </p>
+<p>print(sys.version)' </p>   
